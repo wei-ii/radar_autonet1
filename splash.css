@@ -1,0 +1,12 @@
+/* Intro splash only. Existing site styles and layout remain unchanged. */
+.university-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#fff;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.university-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.university-splash__mark{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;animation:university-mark-in .9s cubic-bezier(.2,.75,.25,1) both}
+.university-splash__mark img{position:relative;z-index:1;width:clamp(112px,17vw,156px);height:clamp(112px,17vw,156px);object-fit:contain;animation:university-logo-in 1.15s cubic-bezier(.16,1,.3,1) both}
+.university-splash__ring{position:absolute;top:-18px;width:clamp(148px,21vw,190px);aspect-ratio:1;border:1px solid #dce5eb;border-top-color:#a83b45;border-radius:50%;animation:university-ring 1.8s ease-in-out infinite}
+.university-splash__name{font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.16em;color:#172f46;opacity:0;animation:university-name-in .7s ease .55s forwards}
+@keyframes university-mark-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes university-logo-in{0%{opacity:0;transform:scale(.82)}65%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes university-ring{0%{transform:rotate(0) scale(.92);opacity:.35}50%{transform:rotate(180deg) scale(1.04);opacity:1}100%{transform:rotate(360deg) scale(.92);opacity:.35}}
+@keyframes university-name-in{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.university-splash__mark,.university-splash__mark img,.university-splash__ring,.university-splash__name{animation:none}.university-splash__name{opacity:1}.university-splash{transition:none}}
